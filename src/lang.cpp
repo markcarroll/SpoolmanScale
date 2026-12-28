@@ -5295,6 +5295,38 @@ const char* const STRINGS[][3] = {
     "Aucune réponse de la balance. Vérifiez l'imprimante." },  // STR_W_L_PRINT_QUIET
   { "Inzwischen wurde eine andere Spule gescannt. Vorschau prüfen und erneut drucken.", "Another spool has been scanned meanwhile. Check the preview and print again.",
     "Une autre bobine a été scannée entre-temps. Vérifiez l'aperçu et relancez l'impression." },  // STR_W_L_PRINT_OTHER
+  { "API-Zugang", "API access",
+    "Accès API" },  // STR_BACKEND_API_PLAN
+  { "API-Zugang nötig", "Needs API access",
+    "Accès API requis" },  // STR_ONLINE_API_NEED
+  { "Spulen wiegen geht bei 3D Filament Profiles nur mit API-Zugang.", "Weighing spools needs API access on 3D Filament Profiles.",
+    "Peser des bobines demande un accès API sur 3D Filament Profiles." },  // STR_W_ONLINE_API_NEED
+  { "Ohne Schlüssel: an der Waage unter Backend auf %s tippen und den Code auf der Seite bestätigen.", "No key needed: tap %s on the scale's Backend page and approve the code on the site.",
+    "Sans clé : touchez %s sur la page Backend de la balance et validez le code sur le site." },  // STR_W_ONLINE_PAIR_HINT
+  { "%s verbinden", "Connect %s",
+    "Lier %s" },  // STR_PAIR_TITLE
+  { "Code wird angefordert ...", "Asking for a code ...",
+    "Demande d'un code ..." },  // STR_PAIR_ASKING
+  { "Code scannen oder öffnen:", "Scan the code, or open:",
+    "Scannez, ou ouvrez :" },  // STR_PAIR_SCAN
+  { "und diesen Code eingeben:", "and enter this code:",
+    "et saisissez ce code :" },  // STR_PAIR_ENTER
+  { "Warte auf die Freigabe ...", "Waiting for your approval ...",
+    "Attente de votre accord ..." },  // STR_PAIR_WAITING
+  { "Auf der Seite abgelehnt.", "Declined on the site.",
+    "Refusé sur le site." },  // STR_PAIR_DENIED
+  { "Der Code ist abgelaufen.", "The code has expired.",
+    "Le code a expiré." },  // STR_PAIR_EXPIRED
+  { "Keine Antwort vom Dienst.", "No answer from the service.",
+    "Pas de réponse du service." },  // STR_PAIR_FAILED
+  { "Der Zugang ließ sich nicht speichern.", "The access could not be stored.",
+    "L'accès n'a pas pu être enregistré." },  // STR_PAIR_NOT_STORED
+  { "Zu viele Versuche. Bitte in einer Minute noch einmal.", "Too many tries. Please try again in a minute.",
+    "Trop d'essais. Réessayez dans une minute." },  // STR_PAIR_TOO_MANY
+  { "Die Waage ist gerade beschäftigt. Bitte noch einmal versuchen.", "The scale is busy right now. Please try again.",
+    "La balance est occupée. Veuillez réessayer." },  // STR_PAIR_NO_ROOM
+  { "Dein Konto bei 3D Filament Profiles hat keinen API-Zugang. Unter 3dfilamentprofiles.com/my/api hinzufügen, dann noch einmal versuchen.", "Your 3D Filament Profiles account has no API access. Add it at 3dfilamentprofiles.com/my/api, then try again.",
+    "Votre compte 3D Filament Profiles n'a pas d'accès API. Ajoutez-le sur 3dfilamentprofiles.com/my/api, puis réessayez." },  // STR_REFUSED_API_TEXT
 };
 
 StringID tagWriteResultString(uint8_t code) {

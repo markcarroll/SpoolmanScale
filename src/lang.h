@@ -2400,6 +2400,24 @@ enum StringID {
   STR_W_L_PRINTING,           // the print is under way
   STR_W_L_PRINT_QUIET,        // no outcome within a minute and a half
   STR_W_L_PRINT_OTHER,        // another spool was scanned before the click
+  // 3D Filament Profiles as an online service, and pairing with a service
+  // that lets the scale in by a code
+  STR_BACKEND_API_PLAN,  // Backend choice: under 3D Filament Profiles' name, what it needs
+  STR_ONLINE_API_NEED,  // Backend page: beside the key, what the 3D Filament Profiles account has to have
+  STR_W_ONLINE_API_NEED,  // Web backend: 3D Filament Profiles' card, what the account has to have
+  STR_W_ONLINE_PAIR_HINT,  // Web backend: a service that pairs, %s = its button on the scale
+  STR_PAIR_TITLE,  // Pairing: title, %s = the service
+  STR_PAIR_ASKING,  // Pairing: the code is on its way
+  STR_PAIR_SCAN,  // Pairing: over the service's page
+  STR_PAIR_ENTER,  // Pairing: over the code to type
+  STR_PAIR_WAITING,  // Pairing: the user has not answered yet
+  STR_PAIR_DENIED,  // Pairing: the user said no on the site
+  STR_PAIR_EXPIRED,  // Pairing: the code ran out
+  STR_PAIR_FAILED,  // Pairing: the service did not answer
+  STR_PAIR_NOT_STORED,  // Pairing: let in, but the scale could not keep the access
+  STR_PAIR_TOO_MANY,  // Pairing: the service hands out no code right now
+  STR_PAIR_NO_ROOM,  // Pairing: the request could not be sent, the scale's memory is in use
+  STR_REFUSED_API_TEXT,  // Refusal popup: 3D Filament Profiles turned the account down (402)
   STR_COUNT
 };
 

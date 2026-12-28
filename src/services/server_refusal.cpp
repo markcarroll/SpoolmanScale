@@ -5,6 +5,7 @@
 #include "hardware/sd_logger.h"
 #include "lang.h"
 #include "services/backend.h"
+#include "services/backend_profiles.h"
 
 // Written by whichever core ran the request, read by the loop. One word each,
 // and being a pass late with either changes nothing.
@@ -70,9 +71,18 @@ ServerRefusal serverRefusalPopupTake() {
   return refusal;
 }
 
+// A service that says what its account has to have says so here too, in
+// place of the general wording.
+static const BackendProfile* refusingProfile() {
+  if (!backendProfileIsOnline()) return nullptr;
+  const BackendProfile& p = backendProfile(backendProfileId());
+  return p.refused_str ? &p : nullptr;
+}
+
 int serverRefusalTitleId(ServerRefusal refusal) {
+  const BackendProfile* own = refusingProfile();
   switch (refusal) {
-    case REFUSAL_ACCOUNT:  return STR_REFUSED_ACCOUNT;
+    case REFUSAL_ACCOUNT:  return own ? own->need_str : STR_REFUSED_ACCOUNT;
     case REFUSAL_TOO_MANY: return STR_REFUSED_BUSY;
     default:
       // Only Spoolman can run without any access set up. The other two always
@@ -83,8 +93,9 @@ int serverRefusalTitleId(ServerRefusal refusal) {
 }
 
 int serverRefusalTextId(ServerRefusal refusal) {
+  const BackendProfile* own = refusingProfile();
   switch (refusal) {
-    case REFUSAL_ACCOUNT:  return STR_REFUSED_ACCOUNT_TEXT;
+    case REFUSAL_ACCOUNT:  return own ? own->refused_str : STR_REFUSED_ACCOUNT_TEXT;
     case REFUSAL_TOO_MANY: return STR_REFUSED_BUSY_TEXT;
     default:               return STR_REFUSED_ACCESS_TEXT;
   }

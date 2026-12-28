@@ -404,7 +404,7 @@ STR_IDPAD_INFO	12	148	WRAP:8	src/ui/spool_id_pad.cpp answer column above the act
 STR_IDPAD_SEARCH	16	160	NEVER	src/ui/spool_id_pad.cpp action button, 168 px
 STR_IDPAD_THIS_SPOOL	16	160	NEVER	src/ui/spool_id_pad.cpp action button, 168 px
 STR_IDPAD_SEARCHING	14	148	NEVER	src/ui/spool_id_pad.cpp answer card
-STR_IDPAD_NOT_FOUND	14	148	WRAP:3	src/ui/spool_id_pad.cpp answer card, %d up to six digits
+STR_IDPAD_NOT_FOUND	14	148	WRAP:3	src/ui/spool_id_pad.cpp answer card, %d up to seven digits
 STR_IDPAD_NOT_FOUND_HINT	12	148	WRAP:5	src/ui/spool_id_pad.cpp answer card under the verdict
 # Status line, narrow variant 262, minus the clear button (40) and its gap (8).
 STR_ID_SPOOL_STATUS	14	214	NEVER	src/app/id_spool.cpp lbl_status, clear button behind it
@@ -517,6 +517,18 @@ STR_ONLINE_OTHER_SUB	14	320	NEVER	src/ui/online_screen.cpp row, second line
 STR_ONLINE_SERVICE	16	380	NEVER	src/ui/backend_screen.cpp address row title
 STR_ONLINE_ACCOUNT	14	64	NEVER	src/ui/backend_screen.cpp credential line from x 250 to the 466 px edge: label 64 + 6 + value 146
 STR_ONLINE_PRO	14	146	NEVER	src/ui/backend_screen.cpp credential line, the value beside STR_ONLINE_ACCOUNT
+STR_ONLINE_API_NEED	14	146	NEVER	src/ui/backend_screen.cpp credential line, as STR_ONLINE_PRO
+STR_PAIR_TITLE	18	440	NEVER	src/ui/pair_screen.cpp title across the panel, %s the service's name
+STR_PAIR_ASKING	14	252	WRAP:2	src/ui/pair_screen.cpp state line beside the QR code, 252 px
+STR_PAIR_SCAN	14	252	NEVER	src/ui/pair_screen.cpp line over the service's page
+STR_PAIR_ENTER	14	252	NEVER	src/ui/pair_screen.cpp line over the code
+STR_PAIR_WAITING	14	252	WRAP:2	src/ui/pair_screen.cpp state line
+STR_PAIR_DENIED	14	252	WRAP:2	src/ui/pair_screen.cpp state line
+STR_PAIR_EXPIRED	14	252	WRAP:2	src/ui/pair_screen.cpp state line
+STR_PAIR_FAILED	14	252	WRAP:2	src/ui/pair_screen.cpp state line
+STR_PAIR_NOT_STORED	14	252	WRAP:2	src/ui/pair_screen.cpp state line
+STR_PAIR_TOO_MANY	14	252	WRAP:3	src/ui/pair_screen.cpp state line
+STR_PAIR_NO_ROOM	14	252	WRAP:3	src/ui/pair_screen.cpp state line
 STR_IDPAD_NEW	16	136	NEVER	src/ui/spool_id_pad.cpp action button after a plus sign, 168 px
 STR_COPY_CTX_TAGLESS	14	450	NEVER	src/ui/copy_flow.cpp New / Copy context line
 STR_NEWSPOOL_HINT_WRITE	16	360	WRAP:3	src/ui/new_spool_done_popup.cpp card sentence
@@ -576,6 +588,7 @@ STR_TAGS_READ_TITLE	16	290	NEVER	src/ui/scale_menu.cpp row title
 STR_TAGS_READ_TITLE	18	300	NEVER	src/ui/tag_settings_screen.cpp header title with help
 STR_TW_SECT_KEEP	14	452	NEVER	src/ui/ui_common.cpp addListSection, list width less its padding
 STR_BACKEND_PRO_PLAN	12	100	NEVER	src/ui/backend_screen.cpp addChoiceButton sub line: 146 px button less the 38 px mark and 4 px a side
+STR_BACKEND_API_PLAN	12	100	NEVER	src/ui/backend_screen.cpp addChoiceButton sub line, as STR_BACKEND_PRO_PLAN
 STR_SETUP_SPOOLY_PATH	14	428	NEVER	src/ui/ota_browser.cpp webBuildKeySteps card 1, 456 px card less 14 px a side
 STR_SETUP_KEY_ENTER	16	250	NEVER	src/ui/ota_browser.cpp webBuildKeySteps card 2 title, from x 42 to the key state on the right
 

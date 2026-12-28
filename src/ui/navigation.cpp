@@ -24,6 +24,7 @@
 #include "ui/spool_options_popup.h"
 #include "ui/ota_browser.h"
 #include "ui/ota_github.h"
+#include "ui/pair_screen.h"
 #include "ui/pc_print_popup.h"
 #include "ui/printer_screen.h"
 #include "ui/printer_offset_screen.h"
@@ -61,6 +62,7 @@ void hideAllOverlays() {
 
   // Built on demand and never only hidden, like the more-info screen.
   closeClimateScreen();
+  closePairScreen();
 
   if (scr_more_info) {
     if (sd_verbose) logSD("[verbose] hideAllOverlays: deleting scr_more_info");

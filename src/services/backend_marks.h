@@ -20,6 +20,7 @@ enum BackendMark : uint8_t {
   BACKEND_MARK_FILAMAN,
   BACKEND_MARK_BAMBUDDY,
   BACKEND_MARK_SPOOLY,
+  BACKEND_MARK_3DFP,
   BACKEND_MARK_COUNT
 };
 
@@ -39,6 +40,7 @@ inline BackendMark backendProfileMark(uint8_t id) {
   switch (id) {
     case BP_SPOOLMAN: return BACKEND_MARK_SPOOLMAN;
     case BP_SPOOLY:   return BACKEND_MARK_SPOOLY;
+    case BP_3DFP:     return BACKEND_MARK_3DFP;
   }
   return BACKEND_MARK_NONE;
 }

@@ -24,6 +24,9 @@
 #             use being cleared by Nikolai with its author): traced by hand on
 #             a grid laid over the 512 px favicon.
 #   Spooly    the partner's own reduced mark, taken as it is.
+#   3D Filament Profiles  the site's icon is a picture (public/icon.png, a
+#             spool seen from the side), so the spool is redrawn here from
+#             ellipses in its colours, with the partner's consent.
 #
 #   python3 tools/gen_brand_marks.py [SRC_DIR]
 #
@@ -218,6 +221,20 @@ def spooly_mark(path):
     return view_box, body
 
 
+def threedfp_mark():
+    """The site's spool: the wound filament behind, the flange with its hub
+    and four holes in front."""
+    rim, wound, flange, hole = "#5A3B25", "#3A3F45", "#ECCAA1", "#C99B6B"
+    holes = "".join(f"M{x} {y}a.9 1.4 0 1 0 .1 0z"
+                    for x, y in ((13.6, 3.6), (13.6, 17.6), (9.6, 10.6), (17.6, 10.6)))
+    return ("0 0 21 24",
+            f"<ellipse cx='8' cy='12' rx='6.6' ry='11' fill='{wound}' stroke='{rim}' stroke-width='.8'/>"
+            f"<path fill='{wound}' d='M8 1.4h5v21.2H8z'/>"
+            f"<ellipse cx='13.6' cy='12' rx='7' ry='11' fill='{flange}' stroke='{rim}' stroke-width='.8'/>"
+            f"<ellipse cx='13.6' cy='12' rx='1.7' ry='2.7' fill='{rim}'/>"
+            f"<path fill='{hole}' d='{holes}'/>")
+
+
 def svg(view_box, body, attrs="class='pmark'"):
     """The whole element, the way the page writes it around a mark."""
     return f"<svg {attrs} viewBox='{view_box}'>{body}</svg>"
@@ -380,7 +397,8 @@ def main():
     src_dir = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_SRC
     files = {name: os.path.join(src_dir, file) for name, file in ORIGINALS}
     marks = [("spoolman", spoolman_mark(files["spoolman"])), ("filaman", filaman_mark()),
-             ("bambuddy", bambuddy_mark()), ("spooly", spooly_mark(files["spooly"]))]
+             ("bambuddy", bambuddy_mark()), ("spooly", spooly_mark(files["spooly"])),
+             ("threedfp", threedfp_mark())]
     for name, mark in marks:
         print(f"{name}: {len(mark[1].encode())} bytes inside, viewBox {mark[0]}")
         with open(os.path.join(src_dir, name + ".svg"), "w", encoding="utf-8") as f:

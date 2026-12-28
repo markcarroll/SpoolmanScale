@@ -52,6 +52,10 @@ bp2_auth	web	-	web/pages/page_backend_online.cpp:backendProfileStoreOnline	the o
 bp2_bind	web	-	web/pages/page_backend_online.cpp:backendProfileStoreOnline	the server a typed key is bound to, set with it
 bp2_secret	web	-	web/pages/page_backend_online.cpp:backendProfileStoreOnline	a key is typed, the scale has a numeric pad
 bp2_user	web	-	web/pages/page_backend_online.cpp:backendProfileStoreOnline	a user name is typed, the scale has a numeric pad
+bp3_auth	both	ui/pair_screen.cpp:backendProfileStoreOnline	web/pages/page_backend_online.cpp:backendProfileStoreOnline	-
+bp3_bind	both	ui/pair_screen.cpp:backendProfileStoreOnline	web/pages/page_backend_online.cpp:backendProfileStoreOnline	-
+bp3_secret	both	ui/pair_screen.cpp:backendProfileStoreOnline	web/pages/page_backend_online.cpp:backendProfileStoreOnline	-
+bp3_user	web	-	web/pages/page_backend_online.cpp:backendProfileStoreOnline	a user name is typed, the scale has a numeric pad
 bright	device	ui/display_screen.cpp	-	follows with section Display/Sound
 cal_factor	device	ui/factor_screen.cpp:saveCalFactor	-	calibrating needs a weight on the scale
 cal_reset	device	registry	-	a confirmation at the scale, no value of its own

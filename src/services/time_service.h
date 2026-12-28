@@ -52,6 +52,8 @@ int    timeZoneDefaultIndexForLang(uint8_t lang);
 // reports yesterday. Anything without a Z - BamBuddy's date-only note marker,
 // for one - is already a local day and is passed through untouched.
 void isoDayLocal(const char* iso, char* out_day, size_t out_size);
+// Characters of the day it writes, "2026-12-27".
+#define ISO_DAY_LEN 10
 
 // Now, as a UTC instant in the form both servers store: "2026-09-16T08:31:00
 // .000Z". The other half of isoDayLocal() - writing local time under a Z put

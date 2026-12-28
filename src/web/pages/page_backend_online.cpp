@@ -98,13 +98,22 @@ static void addSpoolyKeySteps(String &h) {
 
 // A service with its address in the table: what it asks for first, then the key.
 static void addFixedCard(String &h, const BackendProfile &p) {
-  h += F("<p class='hint' style='color:var(--warn)'>");
-  h += T(STR_W_ONLINE_PRO);
-  h += F("</p>");
+  if (p.web_need_str) {
+    h += F("<p class='hint' style='color:var(--warn)'>");
+    h += T(p.web_need_str);
+    h += F("</p>");
+  }
+  if (backendProfilePairs(p.id)) {
+    char hint[200];
+    snprintf(hint, sizeof(hint), T(STR_W_ONLINE_PAIR_HINT), p.short_name ? p.short_name : p.name);
+    h += F("<p class='hint'>");
+    h += htmlEsc(hint);
+    h += F("</p>");
+  }
   addKeyField(h, p.id);
   if (p.id == BP_SPOOLY) addSpoolyKeySteps(h);
   addSendRow(h, p.id);
-  if (isActive(p.id)) return;
+  if (isActive(p.id) || !p.account_url[0]) return;
   h += F("<div class='inrow'><button class='quiet on-a' type='button' data-ic='add' data-u='");
   h += htmlEsc(p.account_url);
   h += F("'>");

@@ -20,19 +20,39 @@
 #define SPOOLY_URL         "https://spooly.eu/api/spoolman"
 #define SPOOLY_ACCOUNT_URL "https://spooly.eu"
 
+// 3D Filament Profiles serves Spoolman's API beside its own, under the same
+// /api/v1. It is not asked every 30 s: its health answer says nothing about
+// one account, and a service for many scales has no use for 2,880 questions a
+// day from each of them.
+// -DTHREEDFP_URL=... builds against a test server instead, written as an
+// address is entered on the scale: "host:port" for plain http.
+#ifndef THREEDFP_URL
+#define THREEDFP_URL         "https://3dfilamentprofiles.com"
+#endif
+#define THREEDFP_ACCOUNT_URL "https://3dfilamentprofiles.com/my/api"
+#define THREEDFP_CLIENT      "spoolmanscale"
+#define THREEDFP_HEALTH_MS   (15UL * 60UL * 1000UL)
+// The scale's own pace, for every server that sets none.
+#define HEALTH_DEFAULT_MS    30000UL
+
 static const BackendProfile PROFILES[BP_COUNT] = {
-  { BP_SPOOLMAN, "spoolman", "Spoolman", "SPM",   "",         SM_AUTH_NONE, "",                 0,                    false },
-  { BP_OTHER,    "other",    nullptr,    nullptr, "",         SM_AUTH_KEY,  "",                 STR_ONLINE_OTHER_SUB, false },
-  { BP_SPOOLY,   "spooly",   "Spooly",   "SPY",   SPOOLY_URL, SM_AUTH_KEY,  SPOOLY_ACCOUNT_URL, 0,                    true },
+  { BP_SPOOLMAN, "spoolman", "Spoolman", nullptr, "SPM", "", SM_AUTH_NONE, "", 0, 0, 0, 0, 0, "", 0, false, false },
+  { BP_OTHER, "other", nullptr, nullptr, nullptr, "", SM_AUTH_KEY, "", STR_ONLINE_OTHER_SUB, 0, 0, 0, 0, "", 0, false, false },
+  { BP_SPOOLY, "spooly", "Spooly", nullptr, "SPY", SPOOLY_URL, SM_AUTH_KEY, SPOOLY_ACCOUNT_URL, 0,
+    STR_BACKEND_PRO_PLAN, STR_ONLINE_PRO, STR_W_ONLINE_PRO, 0, "", 0, true, false },
+  { BP_3DFP, "3dfp", "3D Filament Profiles", "3DFP", "3DF", THREEDFP_URL, SM_AUTH_BEARER, THREEDFP_ACCOUNT_URL, 0,
+    STR_BACKEND_API_PLAN, STR_ONLINE_API_NEED, STR_W_ONLINE_API_NEED, STR_REFUSED_API_TEXT, THREEDFP_CLIENT,
+    THREEDFP_HEALTH_MS, true, true },
 };
 
 static const BackendProfileKeys KEYS[BP_COUNT] = {
   { "spoolman_ip", "sm_auth",  "sm_user",  "sm_secret",  "sm_bind"  },
   { "bp1_ip",      "bp1_auth", "bp1_user", "bp1_secret", "bp1_bind" },
   { "",            "bp2_auth", "bp2_user", "bp2_secret", "bp2_bind" },
+  { "",            "bp3_auth", "bp3_user", "bp3_secret", "bp3_bind" },
 };
 
-const uint8_t BACKEND_ONLINE_ORDER[] = { BP_SPOOLY, BP_OTHER };
+const uint8_t BACKEND_ONLINE_ORDER[] = { BP_SPOOLY, BP_3DFP, BP_OTHER };
 const size_t  BACKEND_ONLINE_COUNT   = sizeof(BACKEND_ONLINE_ORDER) / sizeof(BACKEND_ONLINE_ORDER[0]);
 
 static uint8_t s_profile = BP_SPOOLMAN;
@@ -84,7 +104,12 @@ const char* backendProfileNameOf(uint8_t id) {
   return s_other_name[0] ? s_other_name : T(STR_ONLINE_OTHER);
 }
 
-const char* backendProfileName() { return backendProfileNameOf(s_profile); }
+// The scale's texts name the backend in place of "Spoolman" (backendText()),
+// and were laid out for a name of that length.
+const char* backendProfileName() {
+  const char* brief = backendProfile(s_profile).short_name;
+  return brief ? brief : backendProfileNameOf(s_profile);
+}
 
 const char* backendProfileBadge() {
   const BackendProfile& p = backendProfile(s_profile);
@@ -92,14 +117,23 @@ const char* backendProfileBadge() {
 }
 
 bool backendProfileFixedTags() { return backendProfile(s_profile).fixed_tags; }
+bool backendProfileDriedAsDay() { return backendProfile(s_profile).dried_as_day; }
+
+bool backendProfilePairs(uint8_t id) { return backendProfile(id).pair_client[0] != '\0'; }
+
+uint32_t backendProfileHealthMs() {
+  const uint32_t own = backendProfile(s_profile).health_ms;
+  return own ? own : HEALTH_DEFAULT_MS;
+}
 
 const char* backendProfileHeaderName() {
   const BackendProfile& p = backendProfile(s_profile);
   if (!p.fixed_url[0] || !p.name) return nullptr;
   char host[64];
   backendProfileShortHost(p.fixed_url, host, sizeof(host));
-  static char name[24];
-  snprintf(name, sizeof(name), "%s%s", p.name, strncasecmp(host, "dev.", 4) == 0 ? " Dev" : "");
+  static char name[28];
+  snprintf(name, sizeof(name), "%s%s", p.short_name ? p.short_name : p.name,
+           strncasecmp(host, "dev.", 4) == 0 ? " Dev" : "");
   return name;
 }
 

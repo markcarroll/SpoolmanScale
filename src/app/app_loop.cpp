@@ -107,6 +107,8 @@
 #include "ui/filaman_fields_screen.h"
 #include "ui/backend_screen.h"
 #include "ui/online_screen.h"
+#include "ui/pair_screen.h"
+#include "services/device_pair.h"
 #include "ui/filaman_options_screen.h"
 #include "ui/bag_screen.h"
 #include "ui/empty_thresh_screen.h"
@@ -797,6 +799,8 @@ void appLoop() {
   dryingSyncTick();
   driedMigrateTick();
   backendConnTick();
+  devicePairTick();
+  pairScreenTick();
 
   firmwareStampTick();
   otaWebGithubTick();
@@ -1090,6 +1094,29 @@ void appLoop() {
       setupNoteKeyRequired(false);
     }
     showOtaBrowserScreen(setup_active ? WEB_CTX_SETUP : WEB_CTX_BACKEND);
+    // A service that pairs shows its code over that step: there is no key to
+    // enter in the browser.
+    if (backendProfilePairs(pending_backend_profile) && !spoolmanAuthActive()) {
+      showPairScreen(pending_backend_profile);
+    }
+    if (palette_moves) {
+      logSD("Theme: the backend switch moves the palette, restart offered");
+      show_reboot_pending = true;
+      show_reboot_for_theme = true;
+    }
+  }
+  if (show_pair_pending) {
+    show_pair_pending = false;
+    showPairScreen(pending_pair_profile);
+  }
+  // The switch a pairing ends in. Here rather than from the pair screen's
+  // tick: the palette question is raised after the page rebuild that hides
+  // every overlay, as for a pick above.
+  if (pair_switch_pending) {
+    pair_switch_pending = false;
+    const bool palette_moves = !setup_active && uiThemeFollowMoves(BACKEND_SPOOLMAN, pending_backend_profile);
+    backendApplyProfile(pending_backend_profile);
+    if (scr_backend && !lv_obj_has_flag(scr_backend, LV_OBJ_FLAG_HIDDEN)) show_backend_pending = true;
     if (palette_moves) {
       logSD("Theme: the backend switch moves the palette, restart offered");
       show_reboot_pending = true;
@@ -1897,11 +1924,14 @@ void appLoop() {
   }
   updateAmsMainButton();
 
-  // Fix 10: Spoolman health check every 30s
+  // Fix 10: Spoolman health check, every 30 s unless the profile sets its own pace
   perfSection("netsvc");
   if (wifi_ok) {
     static unsigned long last_sm_check_ms = 0;
-    if (millis() - last_sm_check_ms >= 30000 && !isSpoolFlowIdInputOpen()) {
+    // A server that does not answer is asked at the scale's own pace until it
+    // does again; one that answers, as often as its profile wants to be asked.
+    const uint32_t health_gap_ms = sm_reachable ? backendProfileHealthMs() : HEALTH_RETRY_MS;
+    if (millis() - last_sm_check_ms >= health_gap_ms && !isSpoolFlowIdInputOpen()) {
       last_sm_check_ms = millis();
       int code = backendGetHealthCode(backendBaseUrl(), 3000);
       bool was_reachable = sm_reachable;

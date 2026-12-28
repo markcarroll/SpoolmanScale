@@ -1410,6 +1410,14 @@ int backendPatchSpoolLastDried(const char* base_url, int spool_id, const char* i
       }
     default:
       ensureSpoolmanField(LAST_DRIED_FIELD);
+      // A service that keeps the calendar day gets the scale's own, not the
+      // UTC moment: in the evening west of Greenwich that moment is already
+      // tomorrow's date.
+      if (backendProfileDriedAsDay()) {
+        char day[ISO_DAY_LEN + 1] = "";
+        isoDayLocal(iso_datetime, day, sizeof(day));
+        return spoolmanPatchSpoolLastDried(base_url, spool_id, day, timeout_ms);
+      }
       return spoolmanPatchSpoolLastDried(base_url, spool_id, iso_datetime, timeout_ms);
   }
 }

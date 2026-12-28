@@ -82,6 +82,13 @@ extern uint8_t pending_backend_mode;
 extern bool backend_profile_change_pending;
 extern bool online_pick_pending;
 extern uint8_t pending_backend_profile;
+// A service that lets the scale in by a code (ui/pair_screen.h): its button
+// was tapped, the loop asks for the code and shows it.
+extern bool show_pair_pending;
+extern uint8_t pending_pair_profile;
+// A pairing ended with the scale let in to a service that is not the active
+// one: the loop switches to pending_backend_profile.
+extern bool pair_switch_pending;
 // The same for exchanging the active server set for the parked one
 // (backendApplySetSwap()), from the web page and later from the device.
 extern bool server_set_swap_pending;

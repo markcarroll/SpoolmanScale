@@ -445,8 +445,9 @@ static void webBuildSetupBar(lv_obj_t *scr) {
 
 // ---- a partner's key: where it is made, where it goes ----------------------
 // In the setup once the partner is picked, and from the backend page before
-// it is switched to. Spooly is the one partner so far; its menu names are
-// Spooly's own (Tobi, 02.12.2026). A further partner brings its own lines here.
+// it is switched to. Spooly is the one partner with a key so far; its menu
+// names are Spooly's own (Tobi, 02.12.2026). A further partner with a key
+// brings its own lines here; one that pairs (ui/pair_screen.h) has none.
 static uint8_t keyStepsProfile() {
   return s_key_profile < BP_COUNT ? s_key_profile : backendProfileId();
 }

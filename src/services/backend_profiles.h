@@ -25,6 +25,7 @@ enum BackendProfileId : uint8_t {
   BP_SPOOLMAN = 0,
   BP_OTHER    = 1,
   BP_SPOOLY   = 2,
+  BP_3DFP     = 3,
   BP_COUNT
 };
 
@@ -32,16 +33,37 @@ struct BackendProfile {
   uint8_t     id;
   const char* key;           // for logs
   const char* name;          // nullptr: BP_OTHER takes what the server announces
+  const char* short_name;    // in the scale's own texts and on its buttons, where the name does not fit; nullptr: the name
   const char* badge;         // three characters, nullptr: derived from the name
   const char* fixed_url;     // "" when the user enters the address
   uint8_t     auth_default;  // SpoolmanAuth a new key is stored as
   const char* account_url;   // where an account is made, "" when there is no such page
   int         sub_str;       // the second line on the online page, a StringID; 0 for a partner, which is not listed there
+  // What the service asks of an account, each a StringID and 0 for nothing:
+  // under its name on its button, beside its key on the backend page, and as
+  // a sentence in the browser.
+  int         plan_str;
+  int         need_str;
+  int         web_need_str;
+  // What the scale says when the service turns the account down (402), where
+  // the general wording does not fit: the text under the need_str title. 0
+  // for the general one.
+  int         refused_str;
+  // The service hands the scale its access itself (services/device_pair.h):
+  // the client id it knows the scale by, "" where the user enters a key.
+  const char* pair_client;
+  // How often a reachable server is asked whether it still is. A service for
+  // many scales at once sets its own pace; 0 is the scale's own.
+  uint32_t    health_ms;
   // The service keeps tags in its own relation and no tool reads fields beside
   // it: the choice of tag field, the companion field and the chip uid for
   // Happy Hare do not apply there. Their stored values stay for the other
   // profiles.
   bool        fixed_tags;
+  // The service keeps a drying as a calendar day, not a moment: the scale
+  // sends its own local day ("2026-12-27"), decided here where the time zone
+  // is known, in place of the UTC moment Spoolman stores.
+  bool        dried_as_day;
 };
 
 // Where a profile keeps what it does not share. Its address is empty for a
@@ -66,13 +88,18 @@ const BackendProfileKeys& backendProfileKeys(uint8_t id);
 // The active profile. Set through backendSetSelection() in backend.h.
 uint8_t backendProfileId();
 bool    backendProfileIsOnline();
-const char* backendProfileName();    // for BP_OTHER the announced name, else the generic wording
+const char* backendProfileName();    // the short name where there is one; for BP_OTHER the announced name, else the generic wording
 const char* backendProfileBadge();
 // What the status bar calls the server in place of its address: a service with
 // a fixed address goes by its name, its test system with " Dev" after it, so
 // the two are told apart. nullptr for an address the user entered.
 const char* backendProfileHeaderName();
 bool    backendProfileFixedTags();   // see BackendProfile::fixed_tags, no network
+bool    backendProfileDriedAsDay();  // see BackendProfile::dried_as_day, no network
+// The profile is paired on the scale's screen instead of with a typed key.
+bool    backendProfilePairs(uint8_t id);
+// The gap between two health checks of the active profile while it answers.
+uint32_t backendProfileHealthMs();
 // A partner: a service with its own name and its address in the table. It has
 // a button of its own beside "Internet", on the device and in the browser, and
 // the setup goes from it straight to its key; behind "Internet" is the rest.

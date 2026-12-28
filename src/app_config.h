@@ -224,6 +224,10 @@
 // /tag/scan, which would broadcast an unknown tag on every attempt.
 #define TAG_RECHECK_MS  4000
 
+// How often a backend that does not answer is asked whether it is back. One
+// that answers is asked at its profile's pace (backendProfileHealthMs()).
+#define HEALTH_RETRY_MS  30000
+
 // The longest the recheck waits after probes that got no answer. Each such
 // probe doubles the gap up to this: a probe blocks the loop for up to the 5 s
 // connect timeout, and on 21.09.2026 two of them back to back left the loop

@@ -693,8 +693,9 @@ void fetchAndFillLocationList() {
   // own objects and returns them all, empty or not. So do BamBuddy, from its
   // own table also with Spoolman behind it (list_locations filters nothing),
   // and Spooly behind its Spoolman API (04.12.2026: an empty sixth location
-  // was listed).
-  if (backendIsFilaMan() || backendIsBamBuddy() || backendProfileId() == BP_SPOOLY) return;
+  // was listed). 3D Filament Profiles lists the locations the user saved.
+  if (backendIsFilaMan() || backendIsBamBuddy() || backendProfileId() == BP_SPOOLY ||
+      backendProfileId() == BP_3DFP) return;
 
   lv_obj_t *hint_row = lv_obj_create(loc_list_obj);
   lv_obj_set_size(hint_row, 360, 40);

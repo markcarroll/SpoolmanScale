@@ -61,6 +61,7 @@ static void applyPendingModeChange() {
 #define BK_COL_W          146
 #define BK_COL_X0          12
 #define BK_COL_STEP       155
+#define BK_COLS             3
 #define BK_MARK_PX         32   // backendMarkImage()
 #define BK_MARK_GAP         6
 // The settings page: the rows, the address, one line of credentials, the pair
@@ -280,6 +281,16 @@ static void onLocalSegment(lv_event_t *e) {
 // browser's "Check and connect" switches (Nikolai, 04.12.2026).
 static void onPartnerButton(lv_event_t *e) {
   const uint8_t id = (uint8_t)(intptr_t)lv_obj_get_user_data(lv_event_get_target(e));
+  // A service that pairs has no key to show the way to: its code comes up
+  // here. On the active one too, the way back in after its access was taken
+  // away on the service's side.
+  if (!setup_active && backendProfilePairs(id) &&
+      (backendProfileId() == id || !backendProfileHasSecret(id))) {
+    logSDf("BTN: Backend -> %s, pairing", backendProfile(id).key);
+    pending_pair_profile = id;
+    show_pair_pending = true;
+    return;
+  }
   if (!setup_active && backendProfileId() == id) return;   // already active
   if (!setup_active && !backendProfileHasSecret(id)) {
     logSDf("BTN: Backend -> %s, no key yet: key steps", backendProfile(id).key);
@@ -316,6 +327,15 @@ static void addLocalButtons(lv_obj_t *scr, int y, int h) {
   }
 }
 
+// How many buttons the second row holds: the partners and "Internet".
+static int onlineButtonCount() {
+  int n = 1;
+  for (size_t i = 0; i < BACKEND_ONLINE_COUNT; i++) {
+    if (backendProfileIsPartner(BACKEND_ONLINE_ORDER[i])) n++;
+  }
+  return n;
+}
+
 // The second row: each partner with a button of its own, then "Internet" for
 // every other service. A partner that needs an account says what it costs
 // under its name. Returns the last button, for a caption beside it.
@@ -326,9 +346,8 @@ static lv_obj_t *addOnlineButtons(lv_obj_t *scr, int y, int h) {
     const uint8_t id = BACKEND_ONLINE_ORDER[i];
     if (!backendProfileIsPartner(id)) continue;
     const BackendProfile &p = backendProfile(id);
-    const ChoiceButton c = { col++, y, h, backendProfileMark(id), p.name,
-                             p.account_url[0] ? STR_BACKEND_PRO_PLAN : 0,
-                             online && backendProfileId() == id };
+    const ChoiceButton c = { col++, y, h, backendProfileMark(id), p.short_name ? p.short_name : p.name,
+                             p.plan_str, online && backendProfileId() == id };
     lv_obj_t *b = addChoiceButton(scr, c);
     lv_obj_set_user_data(b, (void *)(intptr_t)id);
     lv_obj_add_event_cb(b, onPartnerButton, LV_EVENT_CLICKED, NULL);
@@ -375,10 +394,12 @@ static void buildBackendSetupStep(lv_obj_t *scr, const char *title) {
 }
 
 // The settings: the two rows, and the online row's caption in its third
-// column, where it wraps to two lines.
+// column, where it wraps to two lines. With a second partner the row is full
+// and says what it is by its buttons alone.
 static void addBackendRows(lv_obj_t *scr) {
   addLocalButtons(scr, BK_ROW1_Y, BK_SEG_H);
   lv_obj_t *last = addOnlineButtons(scr, BK_ROW2_Y, BK_SEG_H);
+  if (onlineButtonCount() >= BK_COLS) return;
   lv_obj_t *note = addCaption(scr, STR_BACKEND_ROW_ONLINE);
   lv_label_set_long_mode(note, LV_LABEL_LONG_WRAP);
   lv_obj_set_width(note, BK_ROW_NOTE_W);
@@ -409,9 +430,8 @@ static void addOnlineRows(lv_obj_t *scr) {
   }
 
   addCredentialCell(scr, BK_CRED_X1, { T(STR_BACKEND_APIKEY), spoolmanAuthActive(), nullptr });
-  if (backendProfile(backendProfileId()).account_url[0]) {
-    addCredentialCell(scr, BK_CRED_X2, { T(STR_ONLINE_ACCOUNT), false, T(STR_ONLINE_PRO) });
-  }
+  const int need_str = backendProfile(backendProfileId()).need_str;
+  if (need_str) addCredentialCell(scr, BK_CRED_X2, { T(STR_ONLINE_ACCOUNT), false, T(need_str) });
   addOptionsButton(scr, BK_BTN_X1, BK_BTN_Y, [](lv_event_t *e) {
     logSD("BTN: Backend -> Online options");
     show_spoolman_options_pending = true;

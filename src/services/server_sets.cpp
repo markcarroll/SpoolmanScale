@@ -48,6 +48,10 @@ static const SetSlot SLOTS[] = {
   { "bp2_user",     "alt_bp2_user",  false },
   { "bp2_secret",   "alt_bp2_secret", false },
   { "bp2_bind",     "alt_bp2_bind",  false },
+  { "bp3_auth",     "alt_bp3_auth",  true  },
+  { "bp3_user",     "alt_bp3_user",  false },
+  { "bp3_secret",   "alt_bp3_secret", false },
+  { "bp3_bind",     "alt_bp3_bind",  false },
 };
 static constexpr size_t SLOT_COUNT = sizeof(SLOTS) / sizeof(SLOTS[0]);
 
@@ -57,9 +61,20 @@ enum SlotIndex : uint8_t {
   SLOT_AMS_KEY, SLOT_NAME,
   SLOT_PROFILE, SLOT_OTHER_IP, SLOT_OTHER_AUTH, SLOT_OTHER_USER, SLOT_OTHER_SECRET,
   SLOT_OTHER_BIND, SLOT_OTHER_NAME, SLOT_OTHER_FOR,
-  SLOT_SPOOLY_AUTH, SLOT_SPOOLY_USER, SLOT_SPOOLY_SECRET, SLOT_SPOOLY_BIND
+  SLOT_SPOOLY_AUTH, SLOT_SPOOLY_USER, SLOT_SPOOLY_SECRET, SLOT_SPOOLY_BIND,
+  SLOT_3DFP_AUTH, SLOT_3DFP_USER, SLOT_3DFP_SECRET, SLOT_3DFP_BIND
 };
-static_assert(SLOT_SPOOLY_BIND + 1 == SLOT_COUNT, "SlotIndex and SLOTS are out of step");
+static_assert(SLOT_3DFP_BIND + 1 == SLOT_COUNT, "SlotIndex and SLOTS are out of step");
+
+// A partner's address is in the firmware, so its key is what a set holds of it.
+struct PartnerSlot {
+  uint8_t   profile;
+  SlotIndex secret;
+};
+static const PartnerSlot PARTNERS[] = {
+  { BP_SPOOLY, SLOT_SPOOLY_SECRET },
+  { BP_3DFP,   SLOT_3DFP_SECRET },
+};
 
 static const char* keyOf(SlotIndex i, bool parked) {
   return parked ? SLOTS[i].parked : SLOTS[i].active;
@@ -93,14 +108,18 @@ void serverSetRead(bool parked, ServerSetView* out) {
   out->spoolman_access = prefsGetUChar(keyOf(SLOT_SM_AUTH, parked), SM_AUTH_NONE) != SM_AUTH_NONE &&
                          readText(SLOT_SM_SECRET, parked).length() > 0;
   out->ams_source_key  = readText(SLOT_AMS_KEY, parked).length() > 0;
-  // What the set has chosen, else what it holds. Spooly's address is in the
-  // firmware, so without the choice its key is what says it is in use.
+  // What the set has chosen, else what it holds: the partner it chose, else
+  // the first one it has a key for while no other address is entered.
   const uint8_t chosen = prefsGetUChar(keyOf(SLOT_PROFILE, parked), BP_SPOOLMAN);
   const String other = readText(SLOT_OTHER_IP, parked);
-  const bool spooly_key = readText(SLOT_SPOOLY_SECRET, parked).length() > 0;
-  const bool spooly = chosen == BP_SPOOLY || (chosen != BP_OTHER && !other.length() && spooly_key);
-  copyText(out->online, sizeof(out->online), spooly ? String(backendProfileNameOf(BP_SPOOLY)) : other);
-  out->online_access = spooly ? spooly_key : readText(SLOT_OTHER_SECRET, parked).length() > 0;
+  const PartnerSlot* partner = nullptr;
+  for (const PartnerSlot& p : PARTNERS) {
+    const bool key = readText(p.secret, parked).length() > 0;
+    if (chosen == p.profile) { partner = &p; break; }
+    if (!partner && chosen != BP_OTHER && !backendProfileIsPartner(chosen) && !other.length() && key) partner = &p;
+  }
+  copyText(out->online, sizeof(out->online), partner ? String(backendProfileNameOf(partner->profile)) : other);
+  out->online_access = readText(partner ? partner->secret : SLOT_OTHER_SECRET, parked).length() > 0;
 }
 
 bool serverSetParkedEmpty() {

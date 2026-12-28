@@ -32,4 +32,10 @@ const BackendMarkSvg BACKEND_MARK_SVG[BACKEND_MARK_COUNT] = {
     "7.7-4.4l1.6-.9l6.8 3.9c.4.3.7.7.7 1.2v2.8l-7.5 4.3l-10.6-6.1v2.2c0 .8.5 1.6 1.2 2l8.2 4.8c.7.4 1"
     ".6.4 2.4 0l8.2-4.8c.7-.4 1.2-1.2 1.2-2v-2.7l-2-1.1c-.4-.3-.7-.7-.7-1.2v-1.4c0-.5-.2-.9-.6-1.2l-7"
     ".3-4.2l-6.1 3.5v1.8l7.6 4.4l-1.5.9l-6.8-3.9c-.5-.3-.7-.8-.7-1.3v-2.7l7.5-4.3z'/>" },
+  { "0 0 21 24",  // threedfp, 430 bytes
+    "<ellipse cx='8' cy='12' rx='6.6' ry='11' fill='#3A3F45' stroke='#5A3B25' stroke-width='.8'/><pat"
+    "h fill='#3A3F45' d='M8 1.4h5v21.2H8z'/><ellipse cx='13.6' cy='12' rx='7' ry='11' fill='#ECCAA1' "
+    "stroke='#5A3B25' stroke-width='.8'/><ellipse cx='13.6' cy='12' rx='1.7' ry='2.7' fill='#5A3B25'/"
+    "><path fill='#C99B6B' d='M13.6 3.6a.9 1.4 0 1 0 .1 0zM13.6 17.6a.9 1.4 0 1 0 .1 0zM9.6 10.6a.9 1"
+    ".4 0 1 0 .1 0zM17.6 10.6a.9 1.4 0 1 0 .1 0z'/>" },
 };

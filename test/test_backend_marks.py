@@ -20,6 +20,7 @@ int main() {
   // Profile 0 is Spoolman as it always was; the partner has its own mark.
   assert(backendProfileMark(BP_SPOOLMAN) == BACKEND_MARK_SPOOLMAN);
   assert(backendProfileMark(BP_SPOOLY) == BACKEND_MARK_SPOOLY);
+  assert(backendProfileMark(BP_3DFP) == BACKEND_MARK_3DFP);
 
   // A server the user enters is nobody's in particular.
   assert(backendProfileMark(BP_OTHER) == BACKEND_MARK_NONE);
