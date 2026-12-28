@@ -30,8 +30,7 @@ void clearTagDisplay() {
   lv_label_set_text(lbl_tray_uuid, "-");
   lv_label_set_text(lbl_material, "-");
   lv_label_set_text(lbl_date, "-");
-  lv_label_set_text(lbl_spoolman_id, "?");
-  lv_obj_set_style_text_color(lbl_spoolman_id, lv_color_hex(UI_COL_WARN), 0);
+  mainSpoolIdShow("?", UI_COL_WARN);
   lv_label_set_text(lbl_color, "-");
   mainTempSet("-", false);
   lv_label_set_text(lbl_vendor, "-");

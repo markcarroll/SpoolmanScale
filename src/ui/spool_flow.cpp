@@ -235,8 +235,9 @@ static bool id_popup_is_copy   = false;  // true = copy flow, false = link flow
 static void idPadSay(const char *text, bool refusal);
 static void showLinkConfirmPopup(int idx);
 static void idPadRelease();
-// Six digits: more spools than any inventory holds.
-#define ID_PAD_MAX_DIGITS 6
+// Seven digits, as on the Spool by ID pad: an online service numbers the
+// spools of all its accounts in one row.
+#define ID_PAD_MAX_DIGITS 7
 static int  copy_id_lookup_pending = 0;  // >0 = deferred copy ID fetch (avoids stack overflow in lambda)
 static int  link_id_lookup_pending = 0;  // >0 = deferred linkIdLookupAndPatch (avoids stack overflow in lambda)
 static bool link_id_lookup_is_bambu = false;

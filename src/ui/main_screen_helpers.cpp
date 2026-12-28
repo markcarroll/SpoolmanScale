@@ -149,6 +149,24 @@ static bool statusMessageHeld() {
   return false;
 }
 
+// The id's place on the main screen (main_screen.cpp): x, and the y of the
+// usual font. The small font sits lower by the difference of the two heights,
+// so both stand on one line.
+#define MAIN_ID_X            58
+#define MAIN_ID_Y            69
+#define MAIN_ID_WIDE_DIGITS   5   // what the usual font holds in the 54 px
+
+void mainSpoolIdShow(const char* text, uint32_t color) {
+  if (!lbl_spoolman_id || !text) return;
+  const bool wide = strlen(text) > MAIN_ID_WIDE_DIGITS;
+  const lv_font_t* font = wide ? UI_FONT_CAPTION : UI_FONT_BODY;
+  const lv_coord_t drop = wide ? lv_font_get_line_height(UI_FONT_BODY) - lv_font_get_line_height(UI_FONT_CAPTION) : 0;
+  lv_label_set_text(lbl_spoolman_id, text);
+  lv_obj_set_style_text_font(lbl_spoolman_id, font, 0);
+  lv_obj_set_style_text_color(lbl_spoolman_id, lv_color_hex(color), 0);
+  lv_obj_set_pos(lbl_spoolman_id, MAIN_ID_X, MAIN_ID_Y + drop);
+}
+
 void paintTagStatus() {
   if (!lbl_status || statusMessageHeld()) return;
   // Neither found nor unknown yet: the inventory is still coming in.

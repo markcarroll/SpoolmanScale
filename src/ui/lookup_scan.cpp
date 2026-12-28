@@ -732,8 +732,7 @@ LookupStep lookupResolveActive(const LookupCtx& c, JsonDocument& doc,
     // Show SM-ID in green (linked)
     char sm_id_str[16];
     snprintf(sm_id_str, sizeof(sm_id_str), "%d", sm_id);
-    lv_label_set_text(lbl_spoolman_id, sm_id_str);
-    lv_obj_set_style_text_color(lbl_spoolman_id, lv_color_hex(UI_COL_ACCENT), 0);
+    mainSpoolIdShow(sm_id_str, UI_COL_ACCENT);
 
     applyDriedLabel(lbl_spoolman_dried_val, lbl_dried_sym, sm_last_dried);
 

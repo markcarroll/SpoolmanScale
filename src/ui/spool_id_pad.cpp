@@ -21,8 +21,9 @@
 #include "ui/ui_common.h"
 #include "ui/weight_format.h"
 
-// Six digits: more spools than any inventory holds, and what the box shows whole.
-#define SIP_ID_MAX_DIGITS   6
+// Seven digits: an online service numbers the spools of all its accounts in
+// one row, and is past a million of them. The box shows that whole too.
+#define SIP_ID_MAX_DIGITS   7
 #define SIP_TIMEOUT_MS      8000
 
 // The price pad's geometry (price_pad.cpp): keys on the left, the value above

@@ -68,8 +68,7 @@ void updateDisplay() {
     strlen(g_tag.material) > 0 ? g_tag.material : T(STR_UNKNOWN));
 
   // SM-ID: shown as "?" until querySpoolman fills it
-  lv_label_set_text(lbl_spoolman_id, "?");
-  lv_obj_set_style_text_color(lbl_spoolman_id, lv_color_hex(UI_COL_WARN), 0);
+  mainSpoolIdShow("?", UI_COL_WARN);
 
   // Filament name: cleared until Spoolman responds
   lv_label_set_text(lbl_filament_name, "");

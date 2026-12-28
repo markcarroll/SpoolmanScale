@@ -8,6 +8,11 @@
 
 void updateLinkButton();
 
+// The spool's id on the main screen, or "?" while there is none. Its 54 px
+// hold five digits in the usual font; a longer id - an online service numbers
+// the spools of all its accounts in one row - is set smaller rather than cut.
+void mainSpoolIdShow(const char* text, uint32_t color);
+
 // The status line's resting text while a tag lies on the pad: found, found
 // more than once, archived or unknown. The NFC poll repaints it every half
 // second, so it stands aside while a message about the same tag is held.
