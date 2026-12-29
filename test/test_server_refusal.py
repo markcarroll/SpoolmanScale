@@ -37,6 +37,12 @@ int main() {
   assert(retryAfterSeconds("86401") == RETRY_AFTER_MAX_S);
   assert(retryAfterSeconds("99999999999999999999") == RETRY_AFTER_MAX_S);
 
+  // An allowance that is used up names a long wait, a burst a short one.
+  assert(!retryAfterMeansSpent(retryAfterSeconds("60")));
+  assert(!retryAfterMeansSpent(retryAfterSeconds(nullptr)));
+  assert(retryAfterMeansSpent(retryAfterSeconds("3600")));
+  assert(retryAfterMeansSpent(retryAfterSeconds("2678400")));
+
   // The backend itself: same host and same port, the scheme's port when none is named.
   assert(sameServerAddress("http://192.168.4.100:7912", "192.168.4.100", 7912));
   assert(sameServerAddress("http://spoolman.local", "spoolman.local", 80));

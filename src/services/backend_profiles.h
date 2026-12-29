@@ -64,6 +64,11 @@ struct BackendProfile {
   // sends its own local day ("2026-12-27"), decided here where the time zone
   // is known, in place of the UTC moment Spoolman stores.
   bool        dried_as_day;
+  // What the scale says when the account's allowance at the service is used
+  // up (a 429 that names a wait of an hour or more): title and text. 0 for
+  // the general "too many requests".
+  int         spent_str;
+  int         spent_text_str;
 };
 
 // Where a profile keeps what it does not share. Its address is empty for a

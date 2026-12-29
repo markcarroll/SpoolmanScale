@@ -13,6 +13,7 @@ static volatile bool     s_paused         = false;
 static volatile uint32_t s_pause_until_ms = 0;
 static volatile int      s_seen_code      = 0;
 static volatile uint32_t s_refusal_count  = 0;
+static volatile bool     s_spent          = false;
 
 static ServerRefusal s_popup_pending      = REFUSAL_NONE;
 static bool          s_placement_popup_used = false;
@@ -24,6 +25,7 @@ void serverRefusalRecord(int code, const char* retry_after) {
   s_refusal_count = s_refusal_count + 1;
   if (refusal != REFUSAL_TOO_MANY) return;
   const uint32_t seconds = retryAfterSeconds(retry_after);
+  s_spent = retryAfterMeansSpent(seconds);
   s_pause_until_ms = millis() + seconds * 1000UL;
   s_paused = true;
   logSDf("Server: rate limited (HTTP 429), background requests wait %lus", (unsigned long)seconds);
@@ -46,6 +48,7 @@ int  serverRefusalSeen()      { return s_seen_code; }
 
 void serverRefusalForget() {
   s_paused = false;
+  s_spent = false;
   s_seen_code = 0;
   s_popup_pending = REFUSAL_NONE;
   s_placement_popup_used = false;
@@ -83,7 +86,7 @@ int serverRefusalTitleId(ServerRefusal refusal) {
   const BackendProfile* own = refusingProfile();
   switch (refusal) {
     case REFUSAL_ACCOUNT:  return own ? own->need_str : STR_REFUSED_ACCOUNT;
-    case REFUSAL_TOO_MANY: return STR_REFUSED_BUSY;
+    case REFUSAL_TOO_MANY: return own && own->spent_str && s_spent ? own->spent_str : STR_REFUSED_BUSY;
     default:
       // Only Spoolman can run without any access set up. The other two always
       // carry a key once they are configured, so there it was turned down.
@@ -96,7 +99,8 @@ int serverRefusalTextId(ServerRefusal refusal) {
   const BackendProfile* own = refusingProfile();
   switch (refusal) {
     case REFUSAL_ACCOUNT:  return own ? own->refused_str : STR_REFUSED_ACCOUNT_TEXT;
-    case REFUSAL_TOO_MANY: return STR_REFUSED_BUSY_TEXT;
+    case REFUSAL_TOO_MANY:
+      return own && own->spent_text_str && s_spent ? own->spent_text_str : STR_REFUSED_BUSY_TEXT;
     default:               return STR_REFUSED_ACCESS_TEXT;
   }
 }

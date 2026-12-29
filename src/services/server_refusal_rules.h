@@ -49,6 +49,14 @@ inline uint32_t retryAfterSeconds(const char* value) {
   return seconds ? seconds : 1;
 }
 
+// A wait of an hour or more is an allowance that is used up, not a burst of
+// requests. A service that words that case itself is asked for its text.
+constexpr uint32_t RETRY_AFTER_SPENT_S = 60UL * 60UL;
+
+inline bool retryAfterMeansSpent(uint32_t seconds) {
+  return seconds >= RETRY_AFTER_SPENT_S;
+}
+
 constexpr uint16_t HTTP_DEFAULT_PORT  = 80;
 constexpr uint16_t HTTPS_DEFAULT_PORT = 443;
 

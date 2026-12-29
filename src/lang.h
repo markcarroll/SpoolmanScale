@@ -2418,6 +2418,8 @@ enum StringID {
   STR_PAIR_TOO_MANY,  // Pairing: the service hands out no code right now
   STR_PAIR_NO_ROOM,  // Pairing: the request could not be sent, the scale's memory is in use
   STR_REFUSED_API_TEXT,  // Refusal popup: 3D Filament Profiles turned the account down (402)
+  STR_REFUSED_API_SPENT,  // Refusal title: the account's monthly requests at 3D Filament Profiles are used up (429)
+  STR_REFUSED_API_SPENT_TEXT,  // Refusal popup: the text under that title
   STR_COUNT
 };
 

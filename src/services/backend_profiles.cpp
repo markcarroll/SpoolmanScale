@@ -36,13 +36,13 @@
 #define HEALTH_DEFAULT_MS    30000UL
 
 static const BackendProfile PROFILES[BP_COUNT] = {
-  { BP_SPOOLMAN, "spoolman", "Spoolman", nullptr, "SPM", "", SM_AUTH_NONE, "", 0, 0, 0, 0, 0, "", 0, false, false },
-  { BP_OTHER, "other", nullptr, nullptr, nullptr, "", SM_AUTH_KEY, "", STR_ONLINE_OTHER_SUB, 0, 0, 0, 0, "", 0, false, false },
+  { BP_SPOOLMAN, "spoolman", "Spoolman", nullptr, "SPM", "", SM_AUTH_NONE, "", 0, 0, 0, 0, 0, "", 0, false, false, 0, 0 },
+  { BP_OTHER, "other", nullptr, nullptr, nullptr, "", SM_AUTH_KEY, "", STR_ONLINE_OTHER_SUB, 0, 0, 0, 0, "", 0, false, false, 0, 0 },
   { BP_SPOOLY, "spooly", "Spooly", nullptr, "SPY", SPOOLY_URL, SM_AUTH_KEY, SPOOLY_ACCOUNT_URL, 0,
-    STR_BACKEND_PRO_PLAN, STR_ONLINE_PRO, STR_W_ONLINE_PRO, 0, "", 0, true, false },
+    STR_BACKEND_PRO_PLAN, STR_ONLINE_PRO, STR_W_ONLINE_PRO, 0, "", 0, true, false, 0, 0 },
   { BP_3DFP, "3dfp", "3D Filament Profiles", "3DFP", "3DF", THREEDFP_URL, SM_AUTH_BEARER, THREEDFP_ACCOUNT_URL, 0,
     STR_BACKEND_API_PLAN, STR_ONLINE_API_NEED, STR_W_ONLINE_API_NEED, STR_REFUSED_API_TEXT, THREEDFP_CLIENT,
-    THREEDFP_HEALTH_MS, true, true },
+    THREEDFP_HEALTH_MS, true, true, STR_REFUSED_API_SPENT, STR_REFUSED_API_SPENT_TEXT },
 };
 
 static const BackendProfileKeys KEYS[BP_COUNT] = {

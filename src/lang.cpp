@@ -5327,6 +5327,10 @@ const char* const STRINGS[][3] = {
     "La balance est occupée. Veuillez réessayer." },  // STR_PAIR_NO_ROOM
   { "Dein Konto bei 3D Filament Profiles hat keinen API-Zugang. Unter 3dfilamentprofiles.com/my/api hinzufügen, dann noch einmal versuchen.", "Your 3D Filament Profiles account has no API access. Add it at 3dfilamentprofiles.com/my/api, then try again.",
     "Votre compte 3D Filament Profiles n'a pas d'accès API. Ajoutez-le sur 3dfilamentprofiles.com/my/api, puis réessayez." },  // STR_REFUSED_API_TEXT
+  { "Monatslimit erreicht", "Monthly limit reached",
+    "Limite mensuelle" },  // STR_REFUSED_API_SPENT
+  { "Dein Tarif bei 3D Filament Profiles hat die API-Anfragen dieses Monats aufgebraucht. Unter 3dfilamentprofiles.com/my/api upgraden oder bis zum nächsten Monat warten.", "Your 3D Filament Profiles plan has used all of this month's API requests. Upgrade at 3dfilamentprofiles.com/my/api, or wait for next month.",
+    "Votre forfait 3D Filament Profiles a épuisé les requêtes API du mois. Changez de forfait sur 3dfilamentprofiles.com/my/api ou attendez le mois prochain." },  // STR_REFUSED_API_SPENT_TEXT
 };
 
 StringID tagWriteResultString(uint8_t code) {
